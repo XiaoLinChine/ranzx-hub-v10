@@ -4693,10 +4693,11 @@ if fr.Visible and not CLOSING then return end
 local P=fr.Position
 ob.Visible=false fr.Visible=true
 FRS.Scale=0.2
+fr.Rotation=3
 fr.Position=UDim2.new(P.X.Scale,P.X.Offset+260*(0.78-0.2)/2,P.Y.Scale,P.Y.Offset+330*(0.78-0.2)/2)
 local ti=TweenInfo.new(0.55,Enum.EasingStyle.Back,Enum.EasingDirection.Out)
 TWS:Create(FRS,ti,{Scale=0.78}):Play()
-TWS:Create(fr,ti,{Position=P}):Play()
+TWS:Create(fr,ti,{Position=P,Rotation=0}):Play()
 if OBSPIN then OBSPIN(1.6) end
 end
 local function CLOSEM()
@@ -4704,10 +4705,10 @@ if CLOSING or not fr.Visible then return end
 CLOSING=true
 local P=fr.Position
 local ti=TweenInfo.new(0.25,Enum.EasingStyle.Back,Enum.EasingDirection.In)
-TWS:Create(fr,ti,{Position=UDim2.new(P.X.Scale,P.X.Offset+260*(0.78-0.1)/2,P.Y.Scale,P.Y.Offset+330*(0.78-0.1)/2)}):Play()
+TWS:Create(fr,ti,{Position=UDim2.new(P.X.Scale,P.X.Offset+260*(0.78-0.1)/2,P.Y.Scale,P.Y.Offset+330*(0.78-0.1)/2),Rotation=-3}):Play()
 local tw=TWS:Create(FRS,ti,{Scale=0.1})
 tw.Completed:Connect(function()
-fr.Visible=false FRS.Scale=0.78 fr.Position=P CLOSING=false
+fr.Visible=false FRS.Scale=0.78 fr.Position=P fr.Rotation=0 CLOSING=false
 OBS.Scale=0.2 ob.Visible=true
 TWS:Create(OBS,TweenInfo.new(0.5,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1}):Play()
 end)
